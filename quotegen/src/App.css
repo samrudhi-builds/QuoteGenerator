@@ -1,38 +1,207 @@
-.App {
-  text-align: center;
-}
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* Dreamy background gradient */
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
 
-.App-header {
-  background-color: #282c34;
+
+.wisdom-bg {
+  background: linear-gradient(120deg, #fbc2eb 0%, #fcd6b6 100%);
   min-height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wisdom-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #6d3d1a;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+.wisdom-desc {
+  font-size: 1.15rem;
+  color: #a67c52;
+  margin-bottom: 2.2rem;
+  text-align: center;
+  max-width: 540px;
+  line-height: 1.5;
+}
+.wisdom-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.10);
+  padding: 2.2rem 2rem 1.7rem 2rem;
+  min-width: 340px;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+.wisdom-quote-icon {
+  position: absolute;
+  top: -1.2rem;
+  left: -1.2rem;
+  background: rgba(0,0,0,0.06);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #c2a27a;
+  font-family: serif;
+  z-index: 1;
+}
+.wisdom-quote-content {
+  width: 100%;
+  padding-left: 2rem;
+}
+.wisdom-quote-text {
+  font-size: 1.45rem;
+  font-family: 'Georgia', serif;
+  color: #6d3d1a;
+  margin-bottom: 1.1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.wisdom-quote-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+.wisdom-quote-author {
+  color: #a67c52;
+  font-size: 1rem;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+.wisdom-quote-tag {
+  background: #f9f3e7;
+  color: #a67c52;
+  border-radius: 1rem;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  margin-left: 1rem;
+}
+.wisdom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.wisdom-btn-main {
+  background: #4d2c0c;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 2rem;
+  padding: 0.6rem 1.7rem;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(161, 196, 253, 0.08);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wisdom-btn-main:hover {
+  background: #6d3d1a;
+  transform: scale(1.03);
+}
+.wisdom-btn-icon {
+  background: #fff;
+  color: #6d3d1a;
+  border-radius: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.1rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(161, 196, 253, 0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+.wisdom-btn-icon:hover {
+  background: #f9f3e7;
+  transform: scale(1.06);
+}
+.wisdom-footer {
+  color: #a67c52;
+  font-size: 1rem;
+  margin-top: 2rem;
+  text-align: center;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* Glassmorphism card */
+
+.dreamy-card {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.3s;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-width: 320px;
+  max-width: 400px;
+  margin: auto;
+  padding: 2.5rem 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+/* Dreamy button */
+
+.dreamy-btn {
+  background: linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(161, 196, 253, 0.3);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 1rem;
+  min-width: 160px;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+.dreamy-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(161, 196, 253, 0.4);
+}
+.dreamy-btn:active {
+  transform: scale(0.97);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Dreamy quote text */
+
+.dreamy-quote {
+  text-shadow: 0 2px 8px rgba(161, 196, 253, 0.5);
+  font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
