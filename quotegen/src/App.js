@@ -233,12 +233,6 @@ const quotes = [
     color: "#F38181"
   },
   {
-    text: "The only way to do great work is to love what you do.",
-    author: "Steve Jobs",
-    tag: "Work",
-    color: "#AA96DA"
-  },
-  {
     text: "Dream big and dare to fail.",
     author: "Norman Vaughan",
     tag: "Dreams",
@@ -310,8 +304,10 @@ export default function QuoteGenerator() {
   const [quote, setQuote] = useState(quotes[0]);
   const [isAnimating, setIsAnimating] = useState(false);
   const [favoriteCount, setFavoriteCount] = useState(0);
+  const [shareMessage, setShareMessage] = useState("");
 
   const generateQuote = () => {
+    setShareMessage("");
     setIsAnimating(true);
     setTimeout(() => {
       let randomIndex;
@@ -327,15 +323,28 @@ export default function QuoteGenerator() {
     setFavoriteCount(prev => prev + 1);
   };
 
-  const handleShare = () => {
+  const handleShare = async () => {
+    const text = '"' + quote.text + '" — ' + quote.author;
+    setShareMessage("");
+
     if (navigator.share) {
-      navigator.share({
-        title: 'Daily Wisdom',
-        text: `"${quote.text}" — ${quote.author}`,
-      });
-    } else {
-      navigator.clipboard.writeText(`"${quote.text}" — ${quote.author}`);
-      alert('Quote copied to clipboard!');
+      try {
+        await navigator.share({ title: "Daily Wisdom", text });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        setShareMessage("Copying is unavailable in this browser.");
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setShareMessage("Quote copied to clipboard.");
+    } catch {
+      setShareMessage("Could not copy the quote.");
     }
   };
 
@@ -393,7 +402,8 @@ export default function QuoteGenerator() {
             </button>
             
             <Button 
-              onClick={generateQuote} 
+              onClick={generateQuote}
+              disabled={isAnimating}
               className="wisdom-btn-main"
               aria-label="Generate new quote"
             >
@@ -410,6 +420,8 @@ export default function QuoteGenerator() {
               <span className="icon">⤴</span>
             </button>
           </div>
+
+          <p className="wisdom-share-status" role="status">{shareMessage}</p>
 
           {/* Statistics */}
           <div className="wisdom-stats">
