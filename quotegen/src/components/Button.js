@@ -1,12 +1,6 @@
-import React from "react";
-
-export default function Button({ children, onClick, className = "", disabled = false }) {
+export default function Button({ children, className = "", ...buttonProps }) {
   return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className={className}
-    >
+    <button type="button" className={className} {...buttonProps}>
       {children}
     </button>
   );

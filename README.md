@@ -1,52 +1,33 @@
-# 💭 daily wisdom
+# Daily Wisdom
 
-a cozy little quote generator that serves up inspiration when you need it
+Daily Wisdom is a small React app that serves up a quote at the roll of a die. It has 49 quotes, a heart counter for the current session, and native sharing or clipboard copying.
 
-## what is this?
+[Open Daily Wisdom on GitHub Pages](https://samrudhi-builds.github.io/QuoteGenerator/)
 
-just a simple web app that shows you random quotes to get you thinking, smiling, or both :)
+## Run locally
 
-no ads, no tracking, no nonsense - just good quotes and good vibes ☕
-
-## features
-
-- **50+ handpicked quotes** from thinkers, leaders, and creative minds
-- **one-click randomizer** - click the dice to get a new quote
-- **favorite counter** - keep track of quotes that hit different
-- **easy sharing** - copy quotes to clipboard or use native share
-- **responsive design** - looks good on your phone, tablet, or laptop
-- **human-first design** - warm colors, playful touches, zero corporate vibes
-
-## tech stack
-
-- React 19
-- vanilla CSS (no frameworks needed)
-- deployed with love
-
-## running locally
+Use Node.js 22 and npm.
 
 ```bash
-cd quotegen
-npm install
+git clone https://github.com/samrudhi-builds/QuoteGenerator.git
+cd QuoteGenerator/quotegen
+npm ci
 npm start
 ```
 
-then open [http://localhost:3000](http://localhost:3000) in your browser
+Open [localhost:3000](http://localhost:3000). The heart counter resets on reload. The share button uses the device share sheet where available and otherwise attempts to copy the quote. Browsers may require HTTPS or localhost for clipboard access.
 
-## the vibe
+## Test and build
 
-this isn't your typical over-engineered quote app. it's designed to feel like something a real person made on a weekend - warm colors, slightly imperfect spacing, and casual language throughout.
+From `quotegen/`, run:
 
-because inspiration shouldn't come wrapped in corporate speak.
+```bash
+npm test -- --watchAll=false --runInBand
+npm run build
+```
 
-## contributing
+GitHub Actions tests the app, builds `quotegen/build/`, and publishes successful builds from `main` to GitHub Pages.
 
-got a quote that changed your life? found a bug? feel free to open an issue or PR!
+## License
 
-## license
-
-MIT - do whatever you want with it
-
----
-
-made with coffee and good vibes ☕💭
+[MIT](LICENSE)
